@@ -46,7 +46,7 @@ export function Navbar({ isLiteMode, onToggleMode }: NavbarProps) {
             <img
               src={PROFILE.avatar}
               alt={PROFILE.name}
-              className="h-full w-full object-cover object-top"
+              className="h-full w-full object-cover object-[50%_25%]"
             />
           </span>
           <span className="hidden sm:inline">{PROFILE.name}</span>
