@@ -1,0 +1,137 @@
+import { motion } from 'framer-motion';
+import { ArrowDownRight, ArrowRight, MapPin, ShieldCheck } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
+import { HeroScene3D } from './HeroScene3D';
+
+interface HeroSectionProps {
+  isLiteMode: boolean;
+  fallbackReason: string | null;
+}
+
+export function HeroSection({ isLiteMode, fallbackReason }: HeroSectionProps) {
+  return (
+    <section
+      id="hero"
+      className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#0C0C0C] pt-24 pb-16"
+    >
+      {/* Subtle architectural grid + ambient radial accents */}
+      <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" />
+      <div className="pointer-events-none absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-[#D4A24E]/10 blur-[130px]" />
+      <div className="pointer-events-none absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-[#38BDF8]/10 blur-[140px]" />
+
+      {/* Interactive 3D Object / Lite Fallback */}
+      <HeroScene3D isLiteMode={isLiteMode} />
+
+      {/* Foreground Content */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="max-w-2xl">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.15 }}
+            className="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-[#D4A24E]/30 bg-[#D4A24E]/10 px-3.5 py-1.5"
+          >
+            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F0CA7A]">
+              Open for IT & Software Engineering Roles
+            </span>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.25 }}
+            className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-6xl lg:text-7xl"
+          >
+            Engineering{' '}
+            <span className="text-metallic">Resilient IT</span>{' '}
+            &amp; Creative{' '}
+            <span className="text-chrome">Digital Systems.</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.35 }}
+            className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg"
+          >
+            {PROFILE.subheadline}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.45 }}
+            className="mt-8 flex flex-wrap items-center gap-4"
+          >
+            <a
+              href="#projects"
+              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D4A24E] to-[#E9C174] px-6 py-3.5 font-display text-sm font-semibold text-black shadow-[0_0_30px_rgba(212,162,78,0.28)] transition-all duration-200 hover:scale-[1.03]"
+            >
+              <span>Explore Selected Works</span>
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </a>
+
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 font-display text-sm font-medium text-zinc-100 transition-colors hover:border-[#D4A24E]/50 hover:text-[#F0CA7A]"
+            >
+              <span>Contact Me</span>
+              <ArrowDownRight className="h-4 w-4" />
+            </a>
+          </motion.div>
+
+          {/* Meta badges */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.55 }}
+            className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-zinc-500"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-[#D4A24E]" />
+              {PROFILE.location}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#38BDF8]" />
+              IEEE &amp; Scopus Published · Azure AI-900
+            </span>
+            {fallbackReason && (
+              <span className="text-zinc-500">· {fallbackReason}</span>
+            )}
+          </motion.div>
+        </div>
+
+        {/* Highlights Bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.6 }}
+          className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
+        >
+          {PROFILE.highlights.map((item) => (
+            <div
+              key={item.label}
+              className="glass-panel rounded-2xl px-4 py-4 sm:px-5"
+            >
+              <p className="font-display text-2xl font-bold text-[#F0CA7A] sm:text-3xl">
+                {item.value}
+              </p>
+              <p className="mt-1 text-xs leading-snug text-zinc-400">
+                {item.label}
+              </p>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Scroll indicator */}
+      <div className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex">
+        <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-zinc-500">
+          Move cursor · Scroll
+        </span>
+        <div className="h-7 w-[1px] bg-gradient-to-b from-[#D4A24E] to-transparent" />
+      </div>
+    </section>
+  );
+}
