@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion';
-import { ArrowDownRight, ArrowRight, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getUiText, PROFILE } from '../data/portfolioData';
 import { HeroScene3D } from './HeroScene3D';
@@ -16,137 +15,82 @@ export function HeroSection({ isLiteMode, fallbackReason }: HeroSectionProps) {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#0C0C0C] pt-24 pb-16"
+      className="relative border-b border-[var(--line)] bg-[var(--bg)] pt-24 pb-12 sm:pt-28 sm:pb-16"
     >
-      {/* Subtle architectural grid + zero-blur ambient radial accents (iOS 60fps safe) */}
-      <div className="grid-bg pointer-events-none absolute inset-0 opacity-50" />
-      <div
-        className="pointer-events-none absolute -top-24 left-0 h-[28rem] w-[28rem] rounded-full sm:left-1/4"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(212,162,78,0.14) 0%, transparent 68%)',
-        }}
-      />
-      <div
-        className="pointer-events-none absolute bottom-0 right-0 h-[28rem] w-[28rem] rounded-full sm:right-1/4"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(56,189,248,0.12) 0%, transparent 68%)',
-        }}
-      />
-
-      {/* Interactive 3D Object / Lite Fallback */}
-      <HeroScene3D isLiteMode={isLiteMode} />
-
-      {/* Foreground Content */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <div className="max-w-2xl">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.15 }}
-            className="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-[#D4A24E]/30 bg-[#D4A24E]/10 px-3.5 py-1.5"
-          >
-            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F0CA7A]">
-              {ui.badge}
-            </span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.25 }}
-            className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-6xl lg:text-7xl"
-          >
-            {ui.titlePart1}{' '}
-            <span className="text-metallic">{ui.titleGold}</span>{' '}
-            {ui.titlePart2}{' '}
-            <span className="text-chrome">{ui.titleChrome}</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.35 }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg"
-          >
-            {ui.subheadline}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.45 }}
-            className="mt-8 flex flex-wrap items-center gap-4"
-          >
-            <a
-              href="#projects"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D4A24E] to-[#E9C174] px-6 py-3.5 font-display text-sm font-semibold text-black shadow-[0_0_30px_rgba(212,162,78,0.28)] transition-all duration-200 hover:scale-[1.03]"
-            >
-              <span>{ui.ctaPrimary}</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </a>
-
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 font-display text-sm font-medium text-zinc-100 transition-colors hover:border-[#D4A24E]/50 hover:text-[#F0CA7A]"
-            >
-              <span>{ui.ctaSecondary}</span>
-              <ArrowDownRight className="h-4 w-4" />
-            </a>
-          </motion.div>
-
-          {/* Meta badges */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.55 }}
-            className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-zinc-500"
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-[#D4A24E]" />
-              {PROFILE.location}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#38BDF8]" />
-              {ui.metaCert}
-            </span>
-            {fallbackReason && (
-              <span className="text-zinc-500">· {fallbackReason}</span>
-            )}
-          </motion.div>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Corner Editorial Metadata Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
+          <span className="inline-flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+            <span>{PROFILE.location}</span>
+          </span>
+          <span>IT INFRASTRUCTURE · FULL-STACK WEB · AI / CV</span>
+          <span className="hidden sm:inline">INDEX // 2026</span>
         </div>
 
-        {/* Highlights Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.6 }}
-          className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
-        >
-          {ui.highlights.map((item) => (
-            <div
-              key={item.label}
-              className="glass-panel rounded-2xl px-4 py-4 sm:px-5"
-            >
-              <p className="font-display text-2xl font-bold text-[#F0CA7A] sm:text-3xl">
-                {item.value}
+        {/* Monumental Edge-to-Edge Swiss Display Typography (No gold, no gradient clip) */}
+        <div className="py-6 sm:py-9">
+          <h1 className="font-display text-[clamp(3rem,10.5vw,8.2rem)] font-bold uppercase leading-[0.9] tracking-[-0.045em] text-[var(--ink)]">
+            MEGA BUNAWI
+          </h1>
+        </div>
+
+        {/* Asymmetric 12-Column Editorial Split */}
+        <div className="grid gap-8 border-t border-[var(--line)] pt-7 lg:grid-cols-12 lg:items-stretch">
+          {/* Left 5 cols: Concise human positioning + sharp actions */}
+          <div className="flex flex-col justify-between gap-6 lg:col-span-5">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--accent)]">
+                {ui.badge}
               </p>
-              <p className="mt-1 text-xs leading-snug text-zinc-400">
-                {item.label}
+              <p className="mt-3 max-w-md text-base leading-relaxed text-[var(--ink-muted)] sm:text-[17px]">
+                {ui.subheadline}
               </p>
             </div>
-          ))}
-        </motion.div>
-      </div>
 
-      {/* Scroll indicator */}
-      <div className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex">
-        <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-zinc-500">
-          {ui.scrollCue}
-        </span>
-        <div className="h-7 w-[1px] bg-gradient-to-b from-[#D4A24E] to-transparent" />
+            <div className="space-y-5">
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="#projects"
+                  className="inline-flex items-center gap-2 rounded-[var(--radius-s)] bg-[var(--ink)] px-5 py-3 font-display text-sm font-semibold text-[var(--bg)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
+                >
+                  <span>{ui.ctaPrimary}</span>
+                  <ArrowDownRight className="h-4 w-4" />
+                </a>
+
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 rounded-[var(--radius-s)] border border-[var(--line)] bg-transparent px-5 py-3 font-display text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+                >
+                  <span>{ui.ctaSecondary}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-[var(--line)] pt-4 font-mono text-[11px] text-[var(--ink-muted)]">
+                <span>{ui.metaCert}</span>
+                {fallbackReason && <span>· {fallbackReason}</span>}
+              </div>
+            </div>
+          </div>
+
+          {/* Right 7 cols: Framed Monochrome 3D Topology Canvas (Signature Moment) */}
+          <div className="lg:col-span-7">
+            <div className="relative h-[260px] w-full overflow-hidden rounded-[var(--radius-l)] border border-[var(--line)] bg-[var(--bg-elev)] sm:h-[330px]">
+              <HeroScene3D isLiteMode={isLiteMode} />
+
+              {/* Technical corner metadata overlay */}
+              <div className="pointer-events-none absolute left-4 top-3.5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                <span>{isLiteMode ? 'LITE TOPOLOGY' : 'LIVE WEBGL // TOPOLOGY'}</span>
+              </div>
+
+              <div className="pointer-events-none absolute bottom-3.5 right-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
+                {ui.scrollCue}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

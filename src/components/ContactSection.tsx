@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Github, Mail, MessageSquare } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getUiText, PROFILE } from '../data/portfolioData';
@@ -27,44 +26,26 @@ export function ContactSection() {
   };
 
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden border-t border-white/[0.07] bg-[#0C0C0C] pt-24 pb-12 sm:pt-32"
-    >
-      <div
-        className="pointer-events-none absolute -bottom-24 left-1/2 h-80 w-[34rem] -translate-x-1/2 rounded-full"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(212,162,78,0.14) 0%, transparent 68%)',
-        }}
-      />
-
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.6 }}
-          className="metallic-border rounded-3xl bg-[#131316] p-8 sm:p-12 lg:p-14"
-        >
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+    <section id="contact" className="relative bg-[var(--bg)] pt-16 pb-10 sm:pt-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="rounded-[var(--radius-l)] border border-[var(--line)] bg-[var(--bg-elev)] p-7 sm:p-11">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs uppercase tracking-[0.26em] text-[#D4A24E]">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-[var(--accent)]">
                 {ui.eyebrow}
               </p>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
-                {ui.headingPart1}{' '}
-                <span className="text-metallic">{ui.headingGold}</span>
+              <h2 className="mt-2.5 font-display text-3xl font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-5xl">
+                {ui.headingPart1} {ui.headingGold}
               </h2>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
                 {ui.intro}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#D4A24E] to-[#E9C174] px-6 py-3.5 font-display text-sm font-semibold text-black shadow-[0_0_28px_rgba(212,162,78,0.28)] transition-transform duration-200 hover:scale-[1.03]"
+                  className="inline-flex items-center gap-2 rounded-[var(--radius-s)] bg-[var(--accent)] px-5 py-3 font-display text-sm font-semibold text-[var(--accent-ink)] transition-opacity hover:opacity-90"
                 >
                   {copied ? (
                     <>
@@ -83,7 +64,7 @@ export function ContactSection() {
 
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3.5 font-display text-sm font-medium text-zinc-100 transition-colors hover:border-[#D4A24E]/50 hover:text-[#F0CA7A]"
+                  className="inline-flex items-center gap-2 rounded-[var(--radius-s)] border border-[var(--line)] bg-[var(--bg)] px-4 py-3 font-display text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
                 >
                   <Mail className="h-4 w-4" />
                   <span>{ui.sendEmail}</span>
@@ -93,7 +74,7 @@ export function ContactSection() {
                   href={PROFILE.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-5 py-3.5 font-display text-sm font-medium text-emerald-300 transition-colors hover:border-emerald-400 hover:bg-emerald-500/20"
+                  className="inline-flex items-center gap-2 rounded-[var(--radius-s)] border border-[var(--line)] bg-[var(--bg)] px-4 py-3 font-display text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
                 >
                   <MessageSquare className="h-4 w-4" />
                   <span>WhatsApp</span>
@@ -103,7 +84,7 @@ export function ContactSection() {
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3.5 font-display text-sm font-medium text-zinc-100 transition-colors hover:border-[#D4A24E]/50 hover:text-[#F0CA7A]"
+                  className="inline-flex items-center gap-2 rounded-[var(--radius-s)] border border-[var(--line)] bg-[var(--bg)] px-4 py-3 font-display text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
                 >
                   <Github className="h-4 w-4" />
                   <span>GitHub</span>
@@ -111,8 +92,8 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="space-y-3 lg:col-span-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+            <div className="space-y-2.5 lg:col-span-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
                 {ui.profilesLabel}
               </p>
               {PROFILE.socialLinks.map((social) => (
@@ -121,26 +102,28 @@ export function ContactSection() {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-2xl border border-white/[0.08] bg-white/[0.02] px-4 py-3.5 transition-colors hover:border-[#D4A24E]/45 hover:bg-white/[0.05]"
+                  className="group flex items-center justify-between rounded-[var(--radius-s)] border border-[var(--line)] bg-[var(--bg)] px-4 py-3 transition-colors hover:border-[var(--ink-muted)]"
                 >
                   <div>
-                    <p className="font-display text-sm font-semibold text-white group-hover:text-[#F0CA7A]">
+                    <p className="font-display text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
                       {social.label}
                     </p>
-                    <p className="font-mono text-xs text-zinc-400">{social.handle}</p>
+                    <p className="font-mono text-xs text-[var(--ink-muted)]">
+                      {social.handle}
+                    </p>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#F0CA7A]" />
+                  <ArrowUpRight className="h-4 w-4 text-[var(--ink-muted)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
                 </a>
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        <footer className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/[0.07] pt-8 text-xs text-zinc-500 sm:flex-row">
+        <footer className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[var(--line)] pt-6 text-xs text-[var(--ink-muted)] sm:flex-row">
           <p className="font-mono">
             © {new Date().getFullYear()} {PROFILE.name}. {ui.footerText}
           </p>
-          <p className="font-mono text-zinc-600">{PROFILE.location}</p>
+          <p className="font-mono">{PROFILE.location}</p>
         </footer>
       </div>
     </section>
