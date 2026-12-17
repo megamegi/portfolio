@@ -253,8 +253,6 @@ export function ProjectsSection({ isLiteMode }: ProjectsSectionProps) {
               Curved 3D <span className="text-metallic">Project Gallery</span>
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Klik kartu mana pun untuk membuka studi kasus lengkap mencakup peran,
-              tahun, teknologi, tantangan, solusi, hasil terukur, dan tautan live demo.
             </p>
           </div>
 

@@ -47,7 +47,7 @@ export const PROFILE = {
   shortName: 'MB',
   headline: 'Software Engineer, IT Infrastructure & AI Systems',
   subheadline:
-    'Lulusan S1 Informatika Telkom University (2026) yang fokus di pengembangan web, pengelolaan server Linux 24/7, database, dan proyek AI/Computer Vision.',
+    'Lulusan S1 Informatika Telkom University (2026) yang fokus di pengembangan web, pengelolaan server Linux, database, dan AI/Computer Vision.',
   email: 'megabunawi0305@gmail.com',
   whatsapp: '+62 897-4848-975',
   whatsappUrl: 'https://wa.me/628974848975',
@@ -114,7 +114,7 @@ export const PROFILE = {
     },
     {
       title: 'Hackathons & Competitions',
-      detail: 'Top 5 Finalist Intelecta Cup 2025 · Top 15 Team Hacksphere President University 2025',
+      detail: 'Top 5 Finalist Intelecta Cup 2025 at Telkom University And · Top 15 Team Hacksphere at President University 2025',
     },
     {
       title: 'English Proficiency Test (EPrT 473)',
