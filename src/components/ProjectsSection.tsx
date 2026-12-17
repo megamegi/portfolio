@@ -1,8 +1,10 @@
 import { useState, type MouseEvent } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import {
-  PROJECTS,
+  getProjects,
+  getUiText,
   type ProjectCategory,
   type ProjectItem,
 } from '../data/portfolioData';
@@ -18,10 +20,17 @@ interface ProjectCardProps {
   project: ProjectItem;
   index: number;
   isLiteMode: boolean;
+  viewLabel: string;
   onSelect: (project: ProjectItem) => void;
 }
 
-function ProjectCard({ project, index, isLiteMode, onSelect }: ProjectCardProps) {
+function ProjectCard({
+  project,
+  index,
+  isLiteMode,
+  viewLabel,
+  onSelect,
+}: ProjectCardProps) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [hovered, setHovered] = useState(false);
 
@@ -30,7 +39,6 @@ function ProjectCard({ project, index, isLiteMode, onSelect }: ProjectCardProps)
     window.matchMedia('(hover: none)').matches;
   const disable3D = isLiteMode || isTouchDevice;
 
-  // Subtle curved gallery angle across 3-column desktop grid
   const colPosition = index % 3;
   const baseRotateY = disable3D ? 0 : colPosition === 0 ? 4 : colPosition === 2 ? -4 : 0;
   const baseTranslateY = disable3D ? 0 : colPosition === 1 ? -10 : 0;
@@ -73,7 +81,6 @@ function ProjectCard({ project, index, isLiteMode, onSelect }: ProjectCardProps)
         }}
         className="group metallic-border relative flex h-full w-full flex-col justify-between overflow-hidden rounded-3xl bg-[#131316] p-6 text-left shadow-[0_14px_36px_rgba(0,0,0,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A24E]"
       >
-        {/* Zero-blur radial accent glow (iOS 60fps safe) */}
         <div
           className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-25 transition-opacity duration-300 group-hover:opacity-45"
           style={{
@@ -82,7 +89,6 @@ function ProjectCard({ project, index, isLiteMode, onSelect }: ProjectCardProps)
         />
 
         <div>
-          {/* Top bar */}
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-xs font-semibold tracking-widest text-[#D4A24E]">
               {project.number} // {project.year}
@@ -94,10 +100,8 @@ function ProjectCard({ project, index, isLiteMode, onSelect }: ProjectCardProps)
             )}
           </div>
 
-          {/* Visual preview thumbnail or structured header */}
           {project.coverImage ? (
             <div className="relative mt-4 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0B0E]">
-              {/* Studio stage tailored by media type (no awkward cropping/zooming) */}
               <div
                 className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden p-3"
                 style={{
@@ -194,13 +198,11 @@ function ProjectCard({ project, index, isLiteMode, onSelect }: ProjectCardProps)
             </div>
           )}
 
-          {/* Summary */}
           <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-zinc-400">
             {project.summary}
           </p>
         </div>
 
-        {/* Footer: stack + CTA */}
         <div className="mt-6 border-t border-white/[0.07] pt-4">
           <div className="flex flex-wrap gap-1.5">
             {project.stack.slice(0, 4).map((tech) => (
@@ -221,7 +223,7 @@ function ProjectCard({ project, index, isLiteMode, onSelect }: ProjectCardProps)
           <div className="mt-4 flex items-center justify-between font-display text-xs font-semibold text-zinc-200 transition-colors group-hover:text-[#F0CA7A]">
             <span className="inline-flex items-center gap-1.5">
               <Sparkles className="h-3.5 w-3.5 text-[#D4A24E]" />
-              View Case Study
+              {viewLabel}
             </span>
             <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </div>
@@ -232,34 +234,42 @@ function ProjectCard({ project, index, isLiteMode, onSelect }: ProjectCardProps)
 }
 
 export function ProjectsSection({ isLiteMode }: ProjectsSectionProps) {
+  const { lang } = useLanguage();
+  const ui = getUiText(lang).projects;
+  const projects = getProjects(lang);
+
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+
+  const selectedProject =
+    projects.find((p) => p.id === selectedProjectId) ?? null;
 
   const filteredProjects =
     activeCategory === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeCategory);
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
 
   return (
     <section id="projects" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Section Heading */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.26em] text-[#D4A24E]">
-              02 // Selected Works
+              {ui.eyebrow}
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
-              Curved 3D <span className="text-metallic">Project Gallery</span>
+              {ui.headingPart1}{' '}
+              <span className="text-metallic">{ui.headingGold}</span>
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+              {ui.intro}
             </p>
           </div>
 
-          {/* Category Filter */}
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
+              const label = category === 'All' ? ui.allLabel : category;
               return (
                 <button
                   key={category}
@@ -271,14 +281,13 @@ export function ProjectsSection({ isLiteMode }: ProjectsSectionProps) {
                       : 'border border-white/10 bg-white/[0.03] text-zinc-400 hover:border-[#D4A24E]/40 hover:text-zinc-100'
                   }`}
                 >
-                  {category}
+                  {label}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Curved Perspective Grid */}
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {filteredProjects.map((project, index) => (
             <ProjectCard
@@ -286,16 +295,16 @@ export function ProjectsSection({ isLiteMode }: ProjectsSectionProps) {
               project={project}
               index={index}
               isLiteMode={isLiteMode}
-              onSelect={setSelectedProject}
+              viewLabel={ui.viewCaseStudy}
+              onSelect={(p) => setSelectedProjectId(p.id)}
             />
           ))}
         </div>
       </div>
 
-      {/* Case Study Preview Modal */}
       <ProjectModal
         project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        onClose={() => setSelectedProjectId(null)}
       />
     </section>
   );

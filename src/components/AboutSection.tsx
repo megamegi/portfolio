@@ -1,8 +1,12 @@
 import { motion } from 'framer-motion';
 import { Award, Github, GraduationCap, Terminal } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
+import { getUiText, PROFILE } from '../data/portfolioData';
 
 export function AboutSection() {
+  const { lang } = useLanguage();
+  const ui = getUiText(lang).about;
+
   return (
     <section id="about" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -16,11 +20,12 @@ export function AboutSection() {
             className="lg:col-span-5"
           >
             <p className="font-mono text-xs uppercase tracking-[0.26em] text-[#D4A24E]">
-              01 // About Me
+              {ui.eyebrow}
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
-              Bridging{' '}
-              <span className="text-metallic">Infrastructure</span>, Web &amp; AI.
+              {ui.headingPart1}{' '}
+              <span className="text-metallic">{ui.headingGold}</span>
+              {ui.headingPart2}
             </h2>
 
             {/* Portrait Card */}
@@ -55,23 +60,17 @@ export function AboutSection() {
             </div>
 
             <p className="mt-6 text-base leading-relaxed text-zinc-400">
-              Halo, saya{' '}
-              <strong className="font-medium text-zinc-100">{PROFILE.name}</strong>,
-              lulusan S1 Informatika dari{' '}
+              {ui.bio1Prefix}{' '}
+              <strong className="font-medium text-zinc-100">{PROFILE.name}</strong>
+              {ui.bio1Mid}{' '}
               <strong className="font-medium text-zinc-100">
-                {PROFILE.education.institution}
+                Telkom University
               </strong>
-              . Sehari-hari saya banyak mengerjakan pengembangan web, urusan server
-              dan infrastruktur IT, serta proyek berbasis AI dan data.
+              {ui.bio1Suffix}
             </p>
 
             <p className="mt-4 text-base leading-relaxed text-zinc-400">
-              Beberapa hal yang sudah saya kerjakan mulai dari menjalankan server
-              Linux 24/7 untuk otomasi operasional, magang mengelola database
-              batubara di Kementerian ESDM (PSDMBP Bandung), sampai menerbitkan
-              riset Computer Vision (YOLOv8) di IEEE &amp; Scopus. Buat saya,
-              sistem yang bagus itu simpel: jalan stabil dan benar-benar membantu
-              pekerjaan.
+              {ui.bio2}
             </p>
 
             {/* Education Card */}
@@ -82,14 +81,12 @@ export function AboutSection() {
                 </div>
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#D4A24E]">
-                    Education · {PROFILE.education.period}
+                    {ui.eduLabel}
                   </p>
                   <h3 className="mt-1 font-display text-lg font-semibold text-white">
-                    {PROFILE.education.degree}
+                    {ui.eduDegree}
                   </h3>
-                  <p className="text-sm text-zinc-400">
-                    {PROFILE.education.institution} · GPA {PROFILE.education.gpa}
-                  </p>
+                  <p className="text-sm text-zinc-400">{ui.eduInstitution}</p>
                 </div>
               </div>
             </div>
@@ -108,14 +105,14 @@ export function AboutSection() {
                 <div className="flex items-center gap-2.5">
                   <Award className="h-5 w-5 text-[#D4A24E]" />
                   <h3 className="font-display text-lg font-semibold text-white">
-                    Certifications, Publication &amp; Milestones
+                    {ui.credTitle}
                   </h3>
                 </div>
                 <Terminal className="h-4 w-4 text-zinc-500" />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                {PROFILE.credentials.map((cred, idx) => (
+                {ui.credentials.map((cred, idx) => (
                   <div
                     key={cred.title}
                     className="group rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 transition-colors duration-200 hover:border-[#D4A24E]/35 hover:bg-white/[0.04]"

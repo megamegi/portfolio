@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowDownRight, ArrowRight, MapPin, ShieldCheck } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
+import { getUiText, PROFILE } from '../data/portfolioData';
 import { HeroScene3D } from './HeroScene3D';
 
 interface HeroSectionProps {
@@ -9,6 +10,9 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ isLiteMode, fallbackReason }: HeroSectionProps) {
+  const { lang } = useLanguage();
+  const ui = getUiText(lang).hero;
+
   return (
     <section
       id="hero"
@@ -45,7 +49,7 @@ export function HeroSection({ isLiteMode, fallbackReason }: HeroSectionProps) {
           >
             <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F0CA7A]">
-              Open for IT & Software Engineering Roles
+              {ui.badge}
             </span>
           </motion.div>
 
@@ -55,10 +59,10 @@ export function HeroSection({ isLiteMode, fallbackReason }: HeroSectionProps) {
             transition={{ duration: 0.65, delay: 0.25 }}
             className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-6xl lg:text-7xl"
           >
-            Engineering{' '}
-            <span className="text-metallic">Resilient IT</span>{' '}
-            &amp; Creative{' '}
-            <span className="text-chrome">Digital Systems.</span>
+            {ui.titlePart1}{' '}
+            <span className="text-metallic">{ui.titleGold}</span>{' '}
+            {ui.titlePart2}{' '}
+            <span className="text-chrome">{ui.titleChrome}</span>
           </motion.h1>
 
           <motion.p
@@ -67,7 +71,7 @@ export function HeroSection({ isLiteMode, fallbackReason }: HeroSectionProps) {
             transition={{ duration: 0.65, delay: 0.35 }}
             className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg"
           >
-            {PROFILE.subheadline}
+            {ui.subheadline}
           </motion.p>
 
           <motion.div
@@ -80,7 +84,7 @@ export function HeroSection({ isLiteMode, fallbackReason }: HeroSectionProps) {
               href="#projects"
               className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D4A24E] to-[#E9C174] px-6 py-3.5 font-display text-sm font-semibold text-black shadow-[0_0_30px_rgba(212,162,78,0.28)] transition-all duration-200 hover:scale-[1.03]"
             >
-              <span>Explore Selected Works</span>
+              <span>{ui.ctaPrimary}</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </a>
 
@@ -88,7 +92,7 @@ export function HeroSection({ isLiteMode, fallbackReason }: HeroSectionProps) {
               href="#contact"
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 font-display text-sm font-medium text-zinc-100 transition-colors hover:border-[#D4A24E]/50 hover:text-[#F0CA7A]"
             >
-              <span>Contact Me</span>
+              <span>{ui.ctaSecondary}</span>
               <ArrowDownRight className="h-4 w-4" />
             </a>
           </motion.div>
@@ -106,7 +110,7 @@ export function HeroSection({ isLiteMode, fallbackReason }: HeroSectionProps) {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="h-3.5 w-3.5 text-[#38BDF8]" />
-              IEEE &amp; Scopus Published · Azure AI-900
+              {ui.metaCert}
             </span>
             {fallbackReason && (
               <span className="text-zinc-500">· {fallbackReason}</span>
@@ -121,7 +125,7 @@ export function HeroSection({ isLiteMode, fallbackReason }: HeroSectionProps) {
           transition={{ duration: 0.7, delay: 0.6 }}
           className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
         >
-          {PROFILE.highlights.map((item) => (
+          {ui.highlights.map((item) => (
             <div
               key={item.label}
               className="glass-panel rounded-2xl px-4 py-4 sm:px-5"
@@ -140,7 +144,7 @@ export function HeroSection({ isLiteMode, fallbackReason }: HeroSectionProps) {
       {/* Scroll indicator */}
       <div className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex">
         <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-zinc-500">
-          Move cursor · Scroll
+          {ui.scrollCue}
         </span>
         <div className="h-7 w-[1px] bg-gradient-to-b from-[#D4A24E] to-transparent" />
       </div>

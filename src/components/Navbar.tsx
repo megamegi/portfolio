@@ -1,23 +1,26 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Cpu, Github, Menu, Sparkles, X } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
+import { Cpu, Github, Globe, Menu, Sparkles, X } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { getUiText, PROFILE } from '../data/portfolioData';
 
 interface NavbarProps {
   isLiteMode: boolean;
   onToggleMode: () => void;
 }
 
-const NAV_ITEMS = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Services', href: '#services' },
-  { label: 'Contact', href: '#contact' },
-];
-
 export function Navbar({ isLiteMode, onToggleMode }: NavbarProps) {
+  const { lang, setLang } = useLanguage();
+  const ui = getUiText(lang).nav;
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navItems = [
+    { label: ui.about, href: '#about' },
+    { label: ui.projects, href: '#projects' },
+    { label: ui.services, href: '#services' },
+    { label: ui.contact, href: '#contact' },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);
@@ -51,7 +54,7 @@ export function Navbar({ isLiteMode, onToggleMode }: NavbarProps) {
 
         {/* Desktop links */}
         <ul className="hidden items-center gap-8 md:flex">
-          {NAV_ITEMS.map((item) => (
+          {navItems.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
@@ -63,14 +66,44 @@ export function Navbar({ isLiteMode, onToggleMode }: NavbarProps) {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
+          {/* Language Switcher ID / EN */}
+          <div
+            role="group"
+            aria-label="Language switcher"
+            className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] p-0.5 font-mono text-[11px]"
+          >
+            <button
+              type="button"
+              onClick={() => setLang('id')}
+              className={`rounded-full px-2.5 py-1 transition-colors ${
+                lang === 'id'
+                  ? 'bg-[#D4A24E] font-semibold text-black'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
+            >
+              ID
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              className={`rounded-full px-2.5 py-1 transition-colors ${
+                lang === 'en'
+                  ? 'bg-[#D4A24E] font-semibold text-black'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
           <a
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub Profile"
             title="GitHub: megamegi"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition-colors hover:border-[#D4A24E]/50 hover:text-[#F0CA7A]"
+            className="hidden h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition-colors hover:border-[#D4A24E]/50 hover:text-[#F0CA7A] sm:inline-flex"
           >
             <Github className="h-4 w-4" />
           </a>
@@ -78,12 +111,8 @@ export function Navbar({ isLiteMode, onToggleMode }: NavbarProps) {
           <button
             type="button"
             onClick={onToggleMode}
-            title={
-              isLiteMode
-                ? 'Aktifkan mode 3D Interaktif'
-                : 'Beralih ke Mode Ringan untuk perangkat low-end'
-            }
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-300 transition-colors hover:border-[#D4A24E]/50 hover:text-[#F0CA7A]"
+            title={isLiteMode ? ui.liteTooltip : ui.webglTooltip}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-zinc-300 transition-colors hover:border-[#D4A24E]/50 hover:text-[#F0CA7A] sm:px-3"
           >
             {isLiteMode ? (
               <>
@@ -93,16 +122,17 @@ export function Navbar({ isLiteMode, onToggleMode }: NavbarProps) {
             ) : (
               <>
                 <Sparkles className="h-3.5 w-3.5 text-[#D4A24E]" />
-                <span>3D WebGL</span>
+                <span className="hidden sm:inline">3D WebGL</span>
+                <span className="sm:hidden">3D</span>
               </>
             )}
           </button>
 
           <a
             href="#contact"
-            className="hidden rounded-full bg-gradient-to-r from-[#D4A24E] to-[#E6BC6E] px-4 py-1.5 font-display text-xs font-semibold text-black transition-transform duration-200 hover:scale-[1.03] sm:inline-flex"
+            className="hidden rounded-full bg-gradient-to-r from-[#D4A24E] to-[#E6BC6E] px-4 py-1.5 font-display text-xs font-semibold text-black transition-transform duration-200 hover:scale-[1.03] lg:inline-flex"
           >
-            Hire / Collab
+            {ui.cta}
           </a>
 
           <button
@@ -127,7 +157,7 @@ export function Navbar({ isLiteMode, onToggleMode }: NavbarProps) {
             className="glass-panel mx-auto mt-2 max-w-6xl rounded-2xl p-4 md:hidden"
           >
             <ul className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
@@ -139,6 +169,21 @@ export function Navbar({ isLiteMode, onToggleMode }: NavbarProps) {
                 </li>
               ))}
             </ul>
+            <div className="mt-3 flex items-center justify-between border-t border-white/[0.08] pt-3 px-2">
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-mono text-xs text-zinc-300 hover:text-[#F0CA7A]"
+              >
+                <Github className="h-4 w-4" />
+                <span>@megamegi</span>
+              </a>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-500">
+                <Globe className="h-3.5 w-3.5" />
+                {lang === 'id' ? 'Bahasa Indonesia' : 'English'}
+              </span>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

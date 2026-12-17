@@ -8,6 +8,7 @@ import { Preloader } from './components/Preloader';
 import { ProjectsSection } from './components/ProjectsSection';
 import { PwaInstallPrompt } from './components/PwaInstallPrompt';
 import { ServicesSection } from './components/ServicesSection';
+import { LanguageProvider } from './context/LanguageContext';
 import { usePerformanceMode } from './hooks/usePerformanceMode';
 
 export function App() {
@@ -19,21 +20,23 @@ export function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0C0C0C] text-zinc-100">
-      {!loaded && <Preloader onComplete={handlePreloaderDone} />}
+    <LanguageProvider>
+      <div className="min-h-screen bg-[#0C0C0C] text-zinc-100">
+        {!loaded && <Preloader onComplete={handlePreloaderDone} />}
 
-      <Navbar isLiteMode={isLiteMode} onToggleMode={toggleMode} />
-      <PwaInstallPrompt />
+        <Navbar isLiteMode={isLiteMode} onToggleMode={toggleMode} />
+        <PwaInstallPrompt />
 
-      <main>
-        <HeroSection isLiteMode={isLiteMode} fallbackReason={reason} />
-        <MarqueeStrip />
-        <AboutSection />
-        <ProjectsSection isLiteMode={isLiteMode} />
-        <ServicesSection />
-        <ContactSection />
-      </main>
-    </div>
+        <main>
+          <HeroSection isLiteMode={isLiteMode} fallbackReason={reason} />
+          <MarqueeStrip />
+          <AboutSection />
+          <ProjectsSection isLiteMode={isLiteMode} />
+          <ServicesSection />
+          <ContactSection />
+        </main>
+      </div>
+    </LanguageProvider>
   );
 }
 

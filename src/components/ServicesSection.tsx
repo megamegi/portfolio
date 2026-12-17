@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { BrainCircuit, Code2, Database, Server } from 'lucide-react';
-import { SERVICES, type ServiceItem } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
+import { getServices, getUiText, type ServiceItem } from '../data/portfolioData';
 
 function ServiceIcon({ icon }: { icon: ServiceItem['icon'] }) {
   switch (icon) {
@@ -16,6 +17,10 @@ function ServiceIcon({ icon }: { icon: ServiceItem['icon'] }) {
 }
 
 export function ServicesSection() {
+  const { lang } = useLanguage();
+  const ui = getUiText(lang).services;
+  const services = getServices(lang);
+
   return (
     <section
       id="services"
@@ -24,19 +29,19 @@ export function ServicesSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
           <p className="font-mono text-xs uppercase tracking-[0.26em] text-[#D4A24E]">
-            03 // Services &amp; Capabilities
+            {ui.eyebrow}
           </p>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
-            How I Can <span className="text-metallic">Support Your Team</span>
+            {ui.headingPart1}{' '}
+            <span className="text-metallic">{ui.headingGold}</span>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Beberapa bidang teknis yang biasa saya tangani, mulai dari
-            infrastruktur IT, pembuatan web, otomasi AI, sampai pengelolaan database.
+            {ui.intro}
           </p>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {SERVICES.map((service, idx) => (
+          {services.map((service, idx) => (
             <motion.div
               key={service.number}
               initial={{ opacity: 0, y: 24 }}

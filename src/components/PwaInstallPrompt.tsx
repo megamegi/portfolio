@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, Smartphone, WifiOff, X } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { getUiText } from '../data/portfolioData';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -8,6 +10,9 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export function PwaInstallPrompt() {
+  const { lang } = useLanguage();
+  const ui = getUiText(lang).pwa;
+
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
   const [dismissed, setDismissed] = useState(false);
@@ -63,22 +68,20 @@ export function PwaInstallPrompt() {
 
   return (
     <>
-      {/* Subtle Offline Toast */}
       <AnimatePresence>
         {isOffline && (
           <motion.div
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
-            className="fixed left-1/2 top-20 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-amber-500/40 bg-[#141416]/95 px-4 py-2 font-mono text-xs text-amber-300 shadow-lg backdrop-blur-md"
+            className="fixed left-1/2 top-20 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-amber-500/40 bg-[#141416]/95 px-4 py-2 font-mono text-xs text-amber-300 shadow-lg"
           >
             <WifiOff className="h-3.5 w-3.5" />
-            <span>Mode Offline Aktif — Konten dimuat dari cache PWA</span>
+            <span>{ui.offline}</span>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Install App Floating Card */}
       <AnimatePresence>
         {!isInstalled && !dismissed && deferredPrompt && (
           <motion.div
@@ -95,17 +98,15 @@ export function PwaInstallPrompt() {
                 </div>
                 <div>
                   <p className="font-display text-sm font-semibold text-white">
-                    Install Portfolio App
+                    {ui.installTitle}
                   </p>
-                  <p className="text-xs text-zinc-400">
-                    Akses cepat &amp; offline langsung dari home screen.
-                  </p>
+                  <p className="text-xs text-zinc-400">{ui.installDesc}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setDismissed(true)}
-                aria-label="Tutup banner install"
+                aria-label="Dismiss install banner"
                 className="rounded-lg p-1 text-zinc-500 transition-colors hover:bg-white/[0.06] hover:text-zinc-200"
               >
                 <X className="h-4 w-4" />
@@ -119,14 +120,14 @@ export function PwaInstallPrompt() {
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D4A24E] to-[#E9C174] px-3.5 py-2 font-display text-xs font-semibold text-black transition-transform hover:scale-[1.02]"
               >
                 <Download className="h-3.5 w-3.5" />
-                <span>Install PWA</span>
+                <span>{ui.installBtn}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setDismissed(true)}
                 className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 font-mono text-[11px] text-zinc-400 transition-colors hover:text-zinc-200"
               >
-                Nanti
+                {ui.laterBtn}
               </button>
             </div>
           </motion.div>

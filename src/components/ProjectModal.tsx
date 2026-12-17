@@ -1,7 +1,17 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, ExternalLink, Images, Layers, User, X, Calendar, Building2 } from 'lucide-react';
-import type { ProjectItem } from '../data/portfolioData';
+import {
+  Building2,
+  Calendar,
+  CheckCircle2,
+  ExternalLink,
+  Images,
+  Layers,
+  User,
+  X,
+} from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { getUiText, type ProjectItem } from '../data/portfolioData';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -9,11 +19,14 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const { lang } = useLanguage();
+  const ui = getUiText(lang).projects.modal;
   const [activeImageIdx, setActiveImageIdx] = useState(0);
 
   useEffect(() => {
     setActiveImageIdx(0);
   }, [project?.id]);
+
   useEffect(() => {
     if (!project) return;
     const prevOverflow = document.body.style.overflow;
@@ -64,7 +77,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-xs font-semibold text-[#D4A24E]">
-                    CASE STUDY // {project.number}
+                    {ui.caseStudy} // {project.number}
                   </span>
                   <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-zinc-300">
                     {project.category}
@@ -99,7 +112,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.gallery && project.gallery.length > 0 && (
               <div className="mt-6">
                 <p className="mb-2.5 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
-                  <Images className="h-3.5 w-3.5 text-[#D4A24E]" /> Visual Showcase &amp; Documentation
+                  <Images className="h-3.5 w-3.5 text-[#D4A24E]" /> {ui.visualDocs}
                 </p>
 
                 <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0B0E]">
@@ -142,25 +155,25 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             )}
 
-            {/* Meta Grid: Role, Year, Client */}
+            {/* Meta Grid */}
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-3.5">
                 <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-                  <User className="h-3 w-3 text-[#D4A24E]" /> Role
+                  <User className="h-3 w-3 text-[#D4A24E]" /> {ui.role}
                 </p>
                 <p className="mt-1 text-sm font-medium text-zinc-100">{project.role}</p>
               </div>
 
               <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-3.5">
                 <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-                  <Calendar className="h-3 w-3 text-[#D4A24E]" /> Year
+                  <Calendar className="h-3 w-3 text-[#D4A24E]" /> {ui.year}
                 </p>
                 <p className="mt-1 text-sm font-medium text-zinc-100">{project.year}</p>
               </div>
 
               <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-3.5">
                 <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-                  <Building2 className="h-3 w-3 text-[#D4A24E]" /> Client / Scope
+                  <Building2 className="h-3 w-3 text-[#D4A24E]" /> {ui.client}
                 </p>
                 <p className="mt-1 text-sm font-medium text-zinc-100">{project.client}</p>
               </div>
@@ -169,7 +182,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Stack */}
             <div className="mt-6">
               <p className="mb-2.5 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
-                <Layers className="h-3.5 w-3.5 text-[#38BDF8]" /> Tech Stack
+                <Layers className="h-3.5 w-3.5 text-[#38BDF8]" /> {ui.stack}
               </p>
               <div className="flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
@@ -187,7 +200,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div className="rounded-2xl border border-white/[0.07] bg-[#0F0F11] p-4">
                 <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#D4A24E]">
-                  Challenge
+                  {ui.challenge}
                 </h4>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-300">
                   {project.challenge}
@@ -196,7 +209,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               <div className="rounded-2xl border border-white/[0.07] bg-[#0F0F11] p-4">
                 <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#38BDF8]">
-                  Solution
+                  {ui.solution}
                 </h4>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-300">
                   {project.solution}
@@ -204,10 +217,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             </div>
 
-            {/* Results / Impact */}
+            {/* Results */}
             <div className="mt-6 rounded-2xl border border-[#D4A24E]/20 bg-[#D4A24E]/[0.05] p-5">
               <h4 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#F0CA7A]">
-                Key Outcomes &amp; Results
+                {ui.results}
               </h4>
               <ul className="mt-3 space-y-2.5">
                 {project.results.map((res) => (
