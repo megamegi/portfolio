@@ -256,9 +256,38 @@ export function WorksStage() {
     }, 150);
   };
 
-  // Drag / Touch continuous elastic pull
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+  // Touch drag specifically for iOS Safari (prevents rubber-band hijack and spins 3D cylinder smoothly)
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     if (openProjectId) return;
+    if ((e.target as HTMLElement).closest('a, button[data-mobile-nav]')) return;
+    const touch = e.touches[0];
+    if (!touch) return;
+    isDraggingRef.current = true;
+    dragMovedRef.current = false;
+    dragStartYRef.current = touch.clientY;
+    dragStartFloatRef.current = targetFloatRef.current;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!isDraggingRef.current) return;
+    const touch = e.touches[0];
+    if (!touch) return;
+    const dy = dragStartYRef.current - touch.clientY;
+    if (Math.abs(dy) > 6) dragMovedRef.current = true;
+    targetFloatRef.current = dragStartFloatRef.current + dy * 0.0085;
+    setActiveIndex(normalizeIndex(targetFloatRef.current));
+  };
+
+  const handleTouchEnd = () => {
+    if (!isDraggingRef.current) return;
+    isDraggingRef.current = false;
+    targetFloatRef.current = Math.round(targetFloatRef.current);
+    setActiveIndex(normalizeIndex(targetFloatRef.current));
+  };
+
+  // Mouse drag continuous elastic pull
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch' || openProjectId) return;
     if ((e.target as HTMLElement).closest('a, ul')) return;
     isDraggingRef.current = true;
     dragMovedRef.current = false;
@@ -267,15 +296,15 @@ export function WorksStage() {
   };
 
   const handlePointerMoveDrag = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingRef.current) return;
+    if (e.pointerType === 'touch' || !isDraggingRef.current) return;
     const dy = dragStartYRef.current - e.clientY;
     if (Math.abs(dy) > 6) dragMovedRef.current = true;
     targetFloatRef.current = dragStartFloatRef.current + dy * 0.0062;
     setActiveIndex(normalizeIndex(targetFloatRef.current));
   };
 
-  const handlePointerUpDrag = () => {
-    if (!isDraggingRef.current) return;
+  const handlePointerUpDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch' || !isDraggingRef.current) return;
     isDraggingRef.current = false;
     targetFloatRef.current = Math.round(targetFloatRef.current);
     setActiveIndex(normalizeIndex(targetFloatRef.current));
@@ -369,11 +398,14 @@ export function WorksStage() {
   return (
     <section
       onWheel={handleWheel}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMoveDrag}
       onPointerUp={handlePointerUpDrag}
       onPointerCancel={handlePointerUpDrag}
-      className="relative flex h-[100dvh] w-full select-none flex-col justify-between overflow-hidden"
+      className="relative flex h-[100dvh] w-full touch-none select-none flex-col justify-between overflow-hidden"
     >
       {/* Hidden SVG Liquid Displacement Filter (GPU native, 0 KB library) */}
       <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0">
@@ -464,7 +496,7 @@ export function WorksStage() {
           {/* Floating Viewfinder Corner Brackets */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 z-40 mx-auto aspect-[16/10] w-full max-w-[470px] xl:max-w-[510px]"
+            className="pointer-events-none absolute inset-x-0 z-40 mx-auto aspect-[16/10] w-[78%] max-w-[300px] sm:w-full sm:max-w-[470px] xl:max-w-[510px]"
             style={{ transform: 'translateZ(52px)' }}
           >
             <span className="absolute -left-2.5 -top-2.5 h-5 w-5 border-l border-t border-[var(--ink)]" />
@@ -505,7 +537,7 @@ export function WorksStage() {
                   else spinToIndex(idx);
                 }}
                 aria-label={isActive ? `Open ${project.title}` : `Focus ${project.title}`}
-                className="group absolute aspect-[16/10] w-full max-w-[470px] overflow-hidden bg-transparent p-0 will-change-transform focus:outline-none xl:max-w-[510px]"
+                className="group absolute aspect-[16/10] w-[78%] max-w-[300px] overflow-hidden bg-transparent p-0 will-change-transform focus:outline-none sm:w-full sm:max-w-[470px] xl:max-w-[510px]"
               >
                 {renderPreviewMedia(project)}
               </button>
@@ -582,20 +614,21 @@ export function WorksStage() {
         </div>
       </div>
 
-      {/* Mobile & PWA Clean Bottom Bar (zero overlap, iOS safe-area aware) */}
-      <div className="pointer-events-auto fixed inset-x-0 bottom-0 z-30 border-t border-[var(--rule)] bg-[var(--paper)]/96 px-4 pt-2.5 pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden">
-        <div className="flex items-center justify-between gap-3">
+      {/* Mobile & PWA Clean Bottom Bar (includes project description, prev/next, zero overlap) */}
+      <div className="pointer-events-auto fixed inset-x-0 bottom-0 z-30 border-t border-[var(--rule)] bg-[var(--paper)]/96 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden">
+        <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <p className="hud-lab text-[var(--mute)]">
               {scrambledCounter} · {active.category}
             </p>
-            <p className="truncate font-display text-sm font-medium text-[var(--ink)]">
+            <p className="truncate font-display text-sm font-semibold text-[var(--ink)]">
               {active.title}
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
+              data-mobile-nav="true"
               onClick={goPrev}
               aria-label="Previous project"
               className="hud-lab inline-flex h-8 w-8 items-center justify-center border border-[var(--rule)] text-[var(--ink)]"
@@ -604,6 +637,7 @@ export function WorksStage() {
             </button>
             <button
               type="button"
+              data-mobile-nav="true"
               onClick={goNext}
               aria-label="Next project"
               className="hud-lab inline-flex h-8 w-8 items-center justify-center border border-[var(--rule)] text-[var(--ink)]"
@@ -612,6 +646,7 @@ export function WorksStage() {
             </button>
             <button
               type="button"
+              data-mobile-nav="true"
               onClick={() => setOpenProjectId(active.id)}
               className="hud-lab inline-flex h-8 items-center gap-1 bg-[var(--accent)] px-3 text-[var(--on-accent)]"
             >
@@ -620,6 +655,9 @@ export function WorksStage() {
             </button>
           </div>
         </div>
+        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--mute)]">
+          {active.summary}
+        </p>
       </div>
 
       <ProjectModal
