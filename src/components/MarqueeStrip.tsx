@@ -13,7 +13,7 @@ export function MarqueeStrip() {
       <div className="space-y-6">
         {/* Row 1: Tech Stack & Tools */}
         <div className="pause-on-hover flex overflow-hidden">
-          <div className="animate-marquee flex shrink-0 items-center gap-4 pr-4">
+          <div className="animate-marquee will-change-transform flex shrink-0 items-center gap-4 pr-4">
             {[...TOOLS_MARQUEE, ...TOOLS_MARQUEE].map((tool, index) => (
               <span
                 key={`${tool}-${index}`}
@@ -28,7 +28,7 @@ export function MarqueeStrip() {
 
         {/* Row 2: Clients, Institutions & Competitions */}
         <div className="pause-on-hover flex overflow-hidden">
-          <div className="animate-marquee-reverse flex shrink-0 items-center gap-8 pr-8">
+          <div className="animate-marquee-reverse will-change-transform flex shrink-0 items-center gap-8 pr-8">
             {[...CLIENTS_MARQUEE, ...CLIENTS_MARQUEE].map((client, index) => (
               <span
                 key={`${client}-${index}`}

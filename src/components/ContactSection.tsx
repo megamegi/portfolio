@@ -29,8 +29,14 @@ export function ContactSection() {
       id="contact"
       className="relative overflow-hidden border-t border-white/[0.07] bg-[#0C0C0C] pt-24 pb-12 sm:pt-32"
     >
-      {/* Ambient radial glow */}
-      <div className="pointer-events-none absolute -bottom-32 left-1/2 h-80 w-[34rem] -translate-x-1/2 rounded-full bg-[#D4A24E]/12 blur-[130px]" />
+      {/* Zero-blur ambient radial glow (iOS 60fps safe) */}
+      <div
+        className="pointer-events-none absolute -bottom-24 left-1/2 h-80 w-[34rem] -translate-x-1/2 rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(212,162,78,0.14) 0%, transparent 68%)',
+        }}
+      />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div

@@ -41,7 +41,7 @@ export function ServicesSection() {
               key={service.number}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.5, delay: idx * 0.07 }}
               className="metallic-border group rounded-3xl bg-[#141417] p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-8"
             >

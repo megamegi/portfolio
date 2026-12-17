@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mega-portfolio-v1';
+const CACHE_NAME = 'mega-portfolio-v2';
 const CORE_ASSETS = [
   '/',
   '/index.html',

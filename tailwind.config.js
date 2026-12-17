@@ -21,27 +21,32 @@ export default {
       },
       keyframes: {
         marquee: {
-          '0%': { transform: 'translateX(0%)' },
-          '100%': { transform: 'translateX(-50%)' },
+          '0%': { transform: 'translate3d(0%, 0, 0)' },
+          '100%': { transform: 'translate3d(-50%, 0, 0)' },
         },
         'marquee-reverse': {
-          '0%': { transform: 'translateX(-50%)' },
-          '100%': { transform: 'translateX(0%)' },
+          '0%': { transform: 'translate3d(-50%, 0, 0)' },
+          '100%': { transform: 'translate3d(0%, 0, 0)' },
         },
         'spin-slow': {
           '0%': { transform: 'rotate(0deg)' },
           '100%': { transform: 'rotate(360deg)' },
         },
+        'spin-reverse': {
+          '0%': { transform: 'rotate(360deg)' },
+          '100%': { transform: 'rotate(0deg)' },
+        },
         'pulse-ring': {
-          '0%, 100%': { opacity: '0.35', transform: 'scale(0.98)' },
-          '50%': { opacity: '0.8', transform: 'scale(1.03)' },
+          '0%, 100%': { opacity: '0.45', transform: 'scale3d(0.96, 0.96, 1)' },
+          '50%': { opacity: '0.9', transform: 'scale3d(1.04, 1.04, 1)' },
         },
       },
       animation: {
-        marquee: 'marquee 34s linear infinite',
-        'marquee-reverse': 'marquee-reverse 40s linear infinite',
-        'spin-slow': 'spin-slow 24s linear infinite',
-        'pulse-ring': 'pulse-ring 5s ease-in-out infinite',
+        marquee: 'marquee 30s linear infinite',
+        'marquee-reverse': 'marquee-reverse 36s linear infinite',
+        'spin-slow': 'spin-slow 18s linear infinite',
+        'spin-reverse': 'spin-reverse 24s linear infinite',
+        'pulse-ring': 'pulse-ring 4s ease-in-out infinite',
       },
     },
   },

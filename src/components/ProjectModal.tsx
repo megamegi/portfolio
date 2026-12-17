@@ -48,8 +48,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           >
             {/* Accent top glow */}
             <div
-              className="pointer-events-none absolute -top-24 right-8 h-48 w-48 rounded-full opacity-25 blur-3xl"
-              style={{ backgroundColor: project.accent }}
+              className="pointer-events-none absolute -top-20 right-4 h-48 w-48 rounded-full opacity-25"
+              style={{
+                background: `radial-gradient(circle, ${project.accent} 0%, transparent 70%)`,
+              }}
             />
 
             {/* Header */}

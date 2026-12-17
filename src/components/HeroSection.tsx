@@ -14,10 +14,22 @@ export function HeroSection({ isLiteMode, fallbackReason }: HeroSectionProps) {
       id="hero"
       className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#0C0C0C] pt-24 pb-16"
     >
-      {/* Subtle architectural grid + ambient radial accents */}
-      <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" />
-      <div className="pointer-events-none absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-[#D4A24E]/10 blur-[130px]" />
-      <div className="pointer-events-none absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-[#38BDF8]/10 blur-[140px]" />
+      {/* Subtle architectural grid + zero-blur ambient radial accents (iOS 60fps safe) */}
+      <div className="grid-bg pointer-events-none absolute inset-0 opacity-50" />
+      <div
+        className="pointer-events-none absolute -top-24 left-0 h-[28rem] w-[28rem] rounded-full sm:left-1/4"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(212,162,78,0.14) 0%, transparent 68%)',
+        }}
+      />
+      <div
+        className="pointer-events-none absolute bottom-0 right-0 h-[28rem] w-[28rem] rounded-full sm:right-1/4"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(56,189,248,0.12) 0%, transparent 68%)',
+        }}
+      />
 
       {/* Interactive 3D Object / Lite Fallback */}
       <HeroScene3D isLiteMode={isLiteMode} />

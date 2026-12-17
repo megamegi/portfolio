@@ -25,13 +25,18 @@ function ProjectCard({ project, index, isLiteMode, onSelect }: ProjectCardProps)
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [hovered, setHovered] = useState(false);
 
+  const isTouchDevice =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: none)').matches;
+  const disable3D = isLiteMode || isTouchDevice;
+
   // Subtle curved gallery angle across 3-column desktop grid
   const colPosition = index % 3;
-  const baseRotateY = isLiteMode ? 0 : colPosition === 0 ? 4 : colPosition === 2 ? -4 : 0;
-  const baseTranslateY = isLiteMode ? 0 : colPosition === 1 ? -10 : 0;
+  const baseRotateY = disable3D ? 0 : colPosition === 0 ? 4 : colPosition === 2 ? -4 : 0;
+  const baseTranslateY = disable3D ? 0 : colPosition === 1 ? -10 : 0;
 
   const handleMouseMove = (e: MouseEvent<HTMLButtonElement>) => {
-    if (isLiteMode) return;
+    if (disable3D) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
@@ -45,34 +50,35 @@ function ProjectCard({ project, index, isLiteMode, onSelect }: ProjectCardProps)
 
   return (
     <motion.div
-      layout
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, delay: (index % 3) * 0.06 }}
-      style={{ perspective: 1100 }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.4, delay: (index % 3) * 0.05 }}
+      style={disable3D ? undefined : { perspective: 1100 }}
       className="h-full"
     >
       <button
         type="button"
         onClick={() => onSelect(project)}
-        onMouseEnter={() => setHovered(true)}
+        onMouseEnter={() => !disable3D && setHovered(true)}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{
-          transform: isLiteMode
+          transform: disable3D
             ? undefined
             : hovered
               ? `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) translateY(-6px) scale(1.015)`
               : `rotateY(${baseRotateY}deg) translateY(${baseTranslateY}px)`,
           transition: hovered ? 'transform 0.08s ease-out' : 'transform 0.4s ease-out',
         }}
-        className="group metallic-border relative flex h-full w-full flex-col justify-between overflow-hidden rounded-3xl bg-[#131316] p-6 text-left shadow-[0_18px_50px_rgba(0,0,0,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A24E]"
+        className="group metallic-border relative flex h-full w-full flex-col justify-between overflow-hidden rounded-3xl bg-[#131316] p-6 text-left shadow-[0_14px_36px_rgba(0,0,0,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A24E]"
       >
-        {/* Dynamic subtle accent glow */}
+        {/* Zero-blur radial accent glow (iOS 60fps safe) */}
         <div
-          className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full opacity-20 blur-3xl transition-opacity duration-300 group-hover:opacity-40"
-          style={{ backgroundColor: project.accent }}
+          className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-25 transition-opacity duration-300 group-hover:opacity-45"
+          style={{
+            background: `radial-gradient(circle, ${project.accent} 0%, transparent 70%)`,
+          }}
         />
 
         <div>
