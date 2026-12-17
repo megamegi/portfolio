@@ -27,6 +27,7 @@ export interface ProjectItem {
   results: string[];
   links: ProjectLink[];
   coverImage?: string;
+  coverStyle?: 'web-frame' | 'phone-trio' | 'split-doc';
   coverPosition?: 'top' | 'center';
   gallery?: ProjectImage[];
   accent: string;
@@ -238,6 +239,7 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Live Website', url: 'https://hamdapropertiindolestari.vercel.app/' },
     ],
     coverImage: '/projects/hamda-propertindo.webp',
+    coverStyle: 'web-frame',
     coverPosition: 'top',
     gallery: [
       {
@@ -314,6 +316,7 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     coverImage: '/projects/banana-cv.webp',
+    coverStyle: 'web-frame',
     coverPosition: 'center',
     gallery: [
       {
@@ -348,6 +351,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     links: [{ label: 'Live Platform', url: 'https://fixyou.my.id/' }],
     coverImage: '/projects/fixyou-1.webp',
+    coverStyle: 'phone-trio',
     coverPosition: 'top',
     gallery: [
       {
@@ -397,6 +401,7 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     coverImage: '/projects/esdm-intern.webp',
+    coverStyle: 'split-doc',
     coverPosition: 'top',
     gallery: [
       {
@@ -441,6 +446,7 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     coverImage: '/projects/kai-1.webp',
+    coverStyle: 'phone-trio',
     coverPosition: 'top',
     gallery: [
       {
@@ -490,6 +496,7 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     coverImage: '/projects/jatim-cpo-2.webp',
+    coverStyle: 'web-frame',
     coverPosition: 'top',
     gallery: [
       {
@@ -529,6 +536,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     links: [],
     coverImage: '/projects/vins-consultant.webp',
+    coverStyle: 'web-frame',
     coverPosition: 'top',
     gallery: [
       {
@@ -568,6 +576,7 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     coverImage: '/projects/readify.webp',
+    coverStyle: 'web-frame',
     coverPosition: 'top',
     gallery: [
       {

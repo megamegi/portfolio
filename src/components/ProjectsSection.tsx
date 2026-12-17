@@ -96,20 +96,77 @@ function ProjectCard({ project, index, isLiteMode, onSelect }: ProjectCardProps)
 
           {/* Visual preview thumbnail or structured header */}
           {project.coverImage ? (
-            <div className="relative mt-4 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0D0D10]">
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
-                <img
-                  src={project.coverImage}
-                  alt={project.title}
-                  loading="lazy"
-                  decoding="async"
-                  className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
-                    project.coverPosition === 'center' ? 'object-center' : 'object-top'
-                  }`}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0D10] via-[#0D0D10]/25 to-transparent" />
+            <div className="relative mt-4 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0B0E]">
+              {/* Studio stage tailored by media type (no awkward cropping/zooming) */}
+              <div
+                className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden p-3"
+                style={{
+                  background: `radial-gradient(circle at 50% 45%, ${project.accent}26 0%, #0A0A0D 72%)`,
+                }}
+              >
+                {project.coverStyle === 'phone-trio' &&
+                project.gallery &&
+                project.gallery.length >= 3 ? (
+                  <div className="flex h-full w-full items-center justify-center gap-2.5 px-2">
+                    <img
+                      src={project.gallery[0].src}
+                      alt={project.gallery[0].caption}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-[84%] w-auto max-w-[30%] rounded-lg object-contain opacity-90 shadow-lg transition-transform duration-500 group-hover:-translate-y-1"
+                    />
+                    <img
+                      src={project.gallery[1].src}
+                      alt={project.gallery[1].caption}
+                      loading="lazy"
+                      decoding="async"
+                      className="z-10 h-[96%] w-auto max-w-[34%] rounded-lg object-contain shadow-2xl transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <img
+                      src={project.gallery[2].src}
+                      alt={project.gallery[2].caption}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-[84%] w-auto max-w-[30%] rounded-lg object-contain opacity-90 shadow-lg transition-transform duration-500 group-hover:-translate-y-1"
+                    />
+                  </div>
+                ) : project.coverStyle === 'split-doc' &&
+                  project.gallery &&
+                  project.gallery.length >= 2 ? (
+                  <div className="grid h-full w-full grid-cols-12 items-center gap-2.5">
+                    <div className="col-span-5 flex h-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black/50">
+                      <img
+                        src={project.gallery[0].src}
+                        alt={project.gallery[0].caption}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="col-span-7 flex h-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0E0E12] p-1">
+                      <img
+                        src={project.gallery[1].src}
+                        alt={project.gallery[1].caption}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full rounded-lg object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0E0E12] p-1">
+                    <img
+                      src={project.coverImage}
+                      alt={project.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full rounded-lg object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                )}
               </div>
-              <div className="px-4 pb-4 pt-2">
+
+              <div className="border-t border-white/[0.06] bg-[#0D0D10] px-4 pb-4 pt-3">
                 <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
                   {project.role}
                 </p>
