@@ -94,22 +94,48 @@ function ProjectCard({ project, index, isLiteMode, onSelect }: ProjectCardProps)
             )}
           </div>
 
-          {/* Visual abstract header strip */}
-          <div className="relative mt-4 overflow-hidden rounded-2xl border border-white/[0.06] bg-[#0D0D10] px-4 py-5">
-            <div
-              className="pointer-events-none absolute inset-0 opacity-25"
-              style={{
-                background: `radial-gradient(circle at 20% 20%, ${project.accent}55, transparent 65%)`,
-              }}
-            />
-            <p className="relative font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
-              {project.role}
-            </p>
-            <h3 className="relative mt-1.5 font-display text-xl font-bold tracking-tight text-white transition-colors group-hover:text-[#F0CA7A]">
-              {project.title}
-            </h3>
-            <p className="relative mt-1 text-xs text-zinc-400">{project.subtitle}</p>
-          </div>
+          {/* Visual preview thumbnail or structured header */}
+          {project.coverImage ? (
+            <div className="relative mt-4 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0D0D10]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <img
+                  src={project.coverImage}
+                  alt={project.title}
+                  loading="lazy"
+                  decoding="async"
+                  className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+                    project.coverPosition === 'center' ? 'object-center' : 'object-top'
+                  }`}
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0D10] via-[#0D0D10]/25 to-transparent" />
+              </div>
+              <div className="px-4 pb-4 pt-2">
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
+                  {project.role}
+                </p>
+                <h3 className="mt-1 font-display text-xl font-bold tracking-tight text-white transition-colors group-hover:text-[#F0CA7A]">
+                  {project.title}
+                </h3>
+                <p className="mt-1 text-xs text-zinc-400">{project.subtitle}</p>
+              </div>
+            </div>
+          ) : (
+            <div className="relative mt-4 overflow-hidden rounded-2xl border border-white/[0.06] bg-[#0D0D10] px-4 py-5">
+              <div
+                className="pointer-events-none absolute inset-0 opacity-25"
+                style={{
+                  background: `radial-gradient(circle at 20% 20%, ${project.accent}55, transparent 65%)`,
+                }}
+              />
+              <p className="relative font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
+                {project.role}
+              </p>
+              <h3 className="relative mt-1.5 font-display text-xl font-bold tracking-tight text-white transition-colors group-hover:text-[#F0CA7A]">
+                {project.title}
+              </h3>
+              <p className="relative mt-1 text-xs text-zinc-400">{project.subtitle}</p>
+            </div>
+          )}
 
           {/* Summary */}
           <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-zinc-400">

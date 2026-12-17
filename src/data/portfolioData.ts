@@ -5,6 +5,12 @@ export interface ProjectLink {
   url: string;
 }
 
+export interface ProjectImage {
+  src: string;
+  caption: string;
+  aspect?: 'landscape' | 'portrait';
+}
+
 export interface ProjectItem {
   id: string;
   number: string;
@@ -20,6 +26,9 @@ export interface ProjectItem {
   solution: string;
   results: string[];
   links: ProjectLink[];
+  coverImage?: string;
+  coverPosition?: 'top' | 'center';
+  gallery?: ProjectImage[];
   accent: string;
   badge?: string;
 }
@@ -228,6 +237,15 @@ export const PROJECTS: ProjectItem[] = [
     links: [
       { label: 'Live Website', url: 'https://hamdapropertiindolestari.vercel.app/' },
     ],
+    coverImage: '/projects/hamda-propertindo.webp',
+    coverPosition: 'top',
+    gallery: [
+      {
+        src: '/projects/hamda-propertindo.webp',
+        caption: 'Tampilan Website & Simulator KPR PT Hamda Propertindo Lestari',
+        aspect: 'landscape',
+      },
+    ],
     accent: '#D4A24E',
     badge: 'Live Production',
   },
@@ -295,6 +313,15 @@ export const PROJECTS: ProjectItem[] = [
         url: 'https://www.kaggle.com/code/megabunawi/banana-ripeness-using-yolov8s',
       },
     ],
+    coverImage: '/projects/banana-cv.webp',
+    coverPosition: 'center',
+    gallery: [
+      {
+        src: '/projects/banana-cv.webp',
+        caption: 'Visualisasi Deteksi Kematangan Pisang Real-Time dengan YOLOv8',
+        aspect: 'landscape',
+      },
+    ],
     accent: '#EAB308',
     badge: 'IEEE & Scopus',
   },
@@ -320,6 +347,25 @@ export const PROJECTS: ProjectItem[] = [
       'Mengintegrasikan fitur AI Voice Command & AI Chatbot dalam satu alur wellness terpadu.',
     ],
     links: [{ label: 'Live Platform', url: 'https://fixyou.my.id/' }],
+    coverImage: '/projects/fixyou-1.webp',
+    coverPosition: 'top',
+    gallery: [
+      {
+        src: '/projects/fixyou-1.webp',
+        caption: 'FixYou — Beranda & Adaptive Wellness Dashboard',
+        aspect: 'portrait',
+      },
+      {
+        src: '/projects/fixyou-2.webp',
+        caption: 'FixYou — AI Chatbot & Interactive Journaling',
+        aspect: 'portrait',
+      },
+      {
+        src: '/projects/fixyou-3.webp',
+        caption: 'FixYou — Mood Tracker & Konsultasi Psikolog',
+        aspect: 'portrait',
+      },
+    ],
     accent: '#A855F7',
     badge: 'Top 5 Finalist',
   },
@@ -348,6 +394,20 @@ export const PROJECTS: ProjectItem[] = [
       {
         label: 'Project Documentation',
         url: 'https://docs.google.com/document/d/16KlNi-4w3nzcge7N6QN9OPNrSY7NwVpIg6DL9O_v0vI/edit?usp=sharing',
+      },
+    ],
+    coverImage: '/projects/esdm-intern.webp',
+    coverPosition: 'top',
+    gallery: [
+      {
+        src: '/projects/esdm-intern.webp',
+        caption: 'Dokumentasi Magang Data Scientist di PSDMBP Bandung — Kementerian ESDM',
+        aspect: 'portrait',
+      },
+      {
+        src: '/projects/esdm-db.webp',
+        caption: 'Administrasi & Skema Relasional Database Batubara Nasional (MariaDB / phpMyAdmin)',
+        aspect: 'landscape',
       },
     ],
     accent: '#F97316',
@@ -380,6 +440,25 @@ export const PROJECTS: ProjectItem[] = [
         url: 'https://docs.google.com/presentation/d/1rKZrrrg8-BI9801SfqaQ2IOZYSF1EZdg/edit?slide=id.p5#slide=id.p5',
       },
     ],
+    coverImage: '/projects/kai-1.webp',
+    coverPosition: 'top',
+    gallery: [
+      {
+        src: '/projects/kai-1.webp',
+        caption: 'Access by KAI Redesign — Beranda & Trip Planner',
+        aspect: 'portrait',
+      },
+      {
+        src: '/projects/kai-2.webp',
+        caption: 'Access by KAI — Verifikasi Identitas ML OCR KTP',
+        aspect: 'portrait',
+      },
+      {
+        src: '/projects/kai-3.webp',
+        caption: 'Access by KAI — Fitur E-Porter & Layanan Stasiun',
+        aspect: 'portrait',
+      },
+    ],
     accent: '#06B6D4',
     badge: 'Top 15 Hackathon',
   },
@@ -410,6 +489,20 @@ export const PROJECTS: ProjectItem[] = [
         url: 'https://www.figma.com/design/Z7KQKtCfu2rTfv3U7kj8ao/PT.-Jatim-Propertindo?node-id=0-1&t=PwPeeQrltibMUvWy-1',
       },
     ],
+    coverImage: '/projects/jatim-cpo-2.webp',
+    coverPosition: 'top',
+    gallery: [
+      {
+        src: '/projects/jatim-cpo-2.webp',
+        caption: 'Dashboard Logistik Komoditas CPO & Digital Ledger PT Jatim Propertindo Jaya',
+        aspect: 'landscape',
+      },
+      {
+        src: '/projects/jatim-cpo-1.webp',
+        caption: 'Ringkasan Kontrak PKS/Curah & Status Dokumen Transaksi',
+        aspect: 'landscape',
+      },
+    ],
     accent: '#10B981',
     badge: 'Enterprise UI',
   },
@@ -435,6 +528,15 @@ export const PROJECTS: ProjectItem[] = [
       'Tampilan responsif optimal di perangkat desktop maupun smartphone.',
     ],
     links: [],
+    coverImage: '/projects/vins-consultant.webp',
+    coverPosition: 'top',
+    gallery: [
+      {
+        src: '/projects/vins-consultant.webp',
+        caption: 'Tampilan Website Company Profile Vins Consultant Indonesia',
+        aspect: 'landscape',
+      },
+    ],
     accent: '#EC4899',
     badge: 'Client Project',
   },
@@ -463,6 +565,15 @@ export const PROJECTS: ProjectItem[] = [
       {
         label: 'Figma Prototype',
         url: 'https://www.figma.com/design/WIZz85fK0CAm6bUSMz95id/Figma-basics?node-id=0-286&t=BWCkmmvY67RQj2La-1',
+      },
+    ],
+    coverImage: '/projects/readify.webp',
+    coverPosition: 'top',
+    gallery: [
+      {
+        src: '/projects/readify.webp',
+        caption: 'Readify — Prototipe Perpustakaan Digital Web & Mobile',
+        aspect: 'landscape',
       },
     ],
     accent: '#6366F1',

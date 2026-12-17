@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, ExternalLink, Layers, User, X, Calendar, Building2 } from 'lucide-react';
+import { CheckCircle2, ExternalLink, Images, Layers, User, X, Calendar, Building2 } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolioData';
 
 interface ProjectModalProps {
@@ -9,6 +9,11 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const [activeImageIdx, setActiveImageIdx] = useState(0);
+
+  useEffect(() => {
+    setActiveImageIdx(0);
+  }, [project?.id]);
   useEffect(() => {
     if (!project) return;
     const prevOverflow = document.body.style.overflow;
@@ -89,6 +94,53 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <X className="h-4 w-4" />
               </button>
             </div>
+
+            {/* Visual Documentation Gallery */}
+            {project.gallery && project.gallery.length > 0 && (
+              <div className="mt-6">
+                <p className="mb-2.5 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
+                  <Images className="h-3.5 w-3.5 text-[#D4A24E]" /> Visual Showcase &amp; Documentation
+                </p>
+
+                <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0B0E]">
+                  <div className="flex max-h-[380px] w-full items-center justify-center bg-[#09090B] p-2">
+                    <img
+                      src={project.gallery[activeImageIdx]?.src ?? project.gallery[0].src}
+                      alt={project.gallery[activeImageIdx]?.caption ?? project.title}
+                      className="max-h-[360px] w-auto max-w-full rounded-xl object-contain"
+                    />
+                  </div>
+                  <div className="border-t border-white/[0.07] px-4 py-2.5">
+                    <p className="text-xs text-zinc-300">
+                      {project.gallery[activeImageIdx]?.caption ?? project.gallery[0].caption}
+                    </p>
+                  </div>
+                </div>
+
+                {project.gallery.length > 1 && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {project.gallery.map((img, idx) => (
+                      <button
+                        key={img.src}
+                        type="button"
+                        onClick={() => setActiveImageIdx(idx)}
+                        className={`overflow-hidden rounded-xl border transition-all ${
+                          idx === activeImageIdx
+                            ? 'border-[#D4A24E] ring-1 ring-[#D4A24E]/60'
+                            : 'border-white/10 opacity-65 hover:opacity-100'
+                        }`}
+                      >
+                        <img
+                          src={img.src}
+                          alt={img.caption}
+                          className="h-14 w-20 object-cover object-top"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Meta Grid: Role, Year, Client */}
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
