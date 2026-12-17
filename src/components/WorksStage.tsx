@@ -655,7 +655,7 @@ export function WorksStage() {
             </button>
           </div>
         </div>
-        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--mute)]">
+        <p className="mt-1.5 text-[11.5px] leading-relaxed text-[var(--mute)]">
           {active.summary}
         </p>
       </div>

@@ -78,12 +78,12 @@ export function HudHeader({
     >
       <div className="mx-auto grid h-14 max-w-[1440px] grid-cols-6 items-center gap-4 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
         {/* Cols 1-3: Brand / Back to Works */}
-        <div className="col-span-3 flex items-center gap-2.5 lg:col-span-3">
+        <div className="col-span-2 flex items-center gap-2 sm:col-span-3 lg:col-span-3">
           {view === 'works' ? (
             <button
               type="button"
               onClick={() => handleNav('works')}
-              className="group flex items-center gap-2.5 text-left"
+              className="group flex items-center gap-2 text-left"
             >
               <span className="h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[var(--rule)]">
                 <img
@@ -96,7 +96,7 @@ export function HudHeader({
                 <span className="hud-lab block font-medium text-[var(--ink)]">
                   {PROFILE.name}
                 </span>
-                <span className="hud-lab block text-[var(--mute)]">
+                <span className="hud-lab hidden text-[var(--mute)] sm:block">
                   IT · SOFTWARE · AI
                 </span>
               </span>
@@ -126,12 +126,22 @@ export function HudHeader({
         </div>
 
         {/* Cols 8-12: Controls + Nav */}
-        <div className="col-span-3 flex items-center justify-end gap-2 sm:gap-3 lg:col-span-5">
+        <div className="col-span-4 flex items-center justify-end gap-1.5 sm:col-span-3 sm:gap-3 lg:col-span-5">
+          {/* Lights On / Off (visible right on mobile & desktop dashboard!) */}
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            title="Shortcut: L"
+            className="hud-lab group inline-flex shrink-0 border border-[var(--rule)] px-2 py-1 text-[9.5px] text-[var(--ink)] transition-colors hover:border-[var(--ink)] sm:px-2.5 sm:text-[10.5px] sm:text-[var(--mute)] sm:hover:text-[var(--ink)]"
+          >
+            <RollText text={theme === 'dark' ? 'LIGHTS ON' : 'LIGHTS OFF'} />
+          </button>
+
           {/* ID / EN */}
           <div
             role="group"
             aria-label="Language"
-            className="inline-flex items-center border border-[var(--rule)] p-0.5"
+            className="inline-flex shrink-0 items-center border border-[var(--rule)] p-0.5"
           >
             <button
               type="button"
@@ -156,16 +166,6 @@ export function HudHeader({
               EN
             </button>
           </div>
-
-          {/* Lights On / Off (Eugene signature toggle) */}
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            title="Shortcut: L"
-            className="hud-lab group hidden border border-[var(--rule)] px-2.5 py-1 text-[var(--mute)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)] sm:inline-flex"
-          >
-            <RollText text={theme === 'dark' ? 'LIGHTS ON' : 'LIGHTS OFF'} />
-          </button>
 
           {/* Desktop View Links */}
           <button
