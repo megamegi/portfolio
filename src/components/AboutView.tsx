@@ -38,7 +38,7 @@ export function AboutView({ onNavigate }: AboutViewProps) {
   };
 
   return (
-    <section className="relative min-h-[100dvh] pt-24 pb-16">
+    <section className="relative min-h-[100dvh] w-full overflow-x-hidden pt-24 pb-16">
       <DepthFieldCanvas />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
@@ -55,7 +55,7 @@ export function AboutView({ onNavigate }: AboutViewProps) {
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-12">
           {/* Left 4 Cols: Interactive 3D Tilt Viewfinder Portrait + Education */}
           <div
-            className="modal-reveal-1 space-y-5 lg:col-span-4"
+            className="modal-reveal-1 min-w-0 space-y-5 lg:col-span-4"
             style={{ perspective: '1000px' }}
           >
             <div
@@ -107,7 +107,7 @@ export function AboutView({ onNavigate }: AboutViewProps) {
           </div>
 
           {/* Right 8 Cols: Bio + Interactive Accordion Services + Certifications + Kinetic Tech Strip */}
-          <div className="modal-reveal-2 space-y-8 lg:col-span-8">
+          <div className="modal-reveal-2 min-w-0 space-y-8 lg:col-span-8">
             {/* Bio */}
             <div className="border-b border-[var(--rule)] pb-7">
               <p className="max-w-[65ch] text-base leading-relaxed text-[var(--ink)] sm:text-lg">

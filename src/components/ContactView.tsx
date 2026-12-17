@@ -122,7 +122,7 @@ export function ContactView() {
   };
 
   return (
-    <section className="relative flex min-h-[100dvh] flex-col justify-between pt-24 pb-10">
+    <section className="relative flex min-h-[100dvh] w-full flex-col justify-between overflow-x-hidden pt-24 pb-10">
       <DepthFieldCanvas />
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1440px] flex-1 gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:px-10">

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowRight, CheckCircle2, ExternalLink, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getUiText, type ProjectItem } from '../data/portfolioData';
@@ -48,10 +49,10 @@ export function ProjectModal({ project, onClose, onNext }: ProjectModalProps) {
 
   if (!project) return null;
 
-  return (
+  return createPortal(
     <div
       onClick={triggerClose}
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-3 sm:p-6 ${
+      className={`fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-3 sm:p-6 ${
         closing ? 'modal-backdrop-out' : 'modal-backdrop-in'
       }`}
       role="dialog"
@@ -60,15 +61,18 @@ export function ProjectModal({ project, onClose, onNext }: ProjectModalProps) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative max-h-[92vh] w-full max-w-5xl overflow-y-auto border border-[var(--rule)] bg-[var(--paper)] p-5 sm:p-8 ${
+        className={`relative flex max-h-[90dvh] w-full max-w-5xl flex-col border border-[var(--rule)] bg-[var(--paper)] ${
           closing ? 'modal-shutter-out' : 'modal-shutter-in'
         }`}
       >
-        {/* Viewfinder corner accents inside modal */}
-        <span className="pointer-events-none absolute left-2 top-2 h-3.5 w-3.5 border-l border-t border-[var(--ink)] opacity-60" />
-        <span className="pointer-events-none absolute right-2 top-2 h-3.5 w-3.5 border-r border-t border-[var(--ink)] opacity-60" />
-        <span className="pointer-events-none absolute bottom-2 left-2 h-3.5 w-3.5 border-b border-l border-[var(--ink)] opacity-60" />
-        <span className="pointer-events-none absolute bottom-2 right-2 h-3.5 w-3.5 border-b border-r border-[var(--ink)] opacity-60" />
+        {/* Static outer viewfinder corner accents (never overlap scrolled text) */}
+        <span className="pointer-events-none absolute -left-1.5 -top-1.5 z-10 h-3.5 w-3.5 border-l-2 border-t-2 border-[var(--ink)]" />
+        <span className="pointer-events-none absolute -right-1.5 -top-1.5 z-10 h-3.5 w-3.5 border-r-2 border-t-2 border-[var(--ink)]" />
+        <span className="pointer-events-none absolute -bottom-1.5 -left-1.5 z-10 h-3.5 w-3.5 border-b-2 border-l-2 border-[var(--ink)]" />
+        <span className="pointer-events-none absolute -bottom-1.5 -right-1.5 z-10 h-3.5 w-3.5 border-b-2 border-r-2 border-[var(--ink)]" />
+
+        {/* Scrollable inner body */}
+        <div className="overflow-y-auto p-5 sm:p-8">
 
         {/* Top Bar */}
         <div className="flex items-start justify-between gap-4 border-b border-[var(--rule)] pb-4">
@@ -246,7 +250,9 @@ export function ProjectModal({ project, onClose, onNext }: ProjectModalProps) {
             </div>
           </div>
         </div>
+        </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

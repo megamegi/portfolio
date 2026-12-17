@@ -865,13 +865,6 @@ export function getProjects(lang: Language): ProjectItem[] {
             : 'Dashboard Logistik Komoditas CPO & Digital Ledger PT Jatim Propertindo Jaya',
           aspect: 'landscape',
         },
-        {
-          src: '/projects/jatim-cpo-1.webp',
-          caption: isEn
-            ? 'PKS/Curah Contract Summary & Transaction Document Status'
-            : 'Ringkasan Kontrak PKS/Curah & Status Dokumen Transaksi',
-          aspect: 'landscape',
-        },
       ],
       accent: '#10B981',
       badge: 'Enterprise UI',
