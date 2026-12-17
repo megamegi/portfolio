@@ -30,8 +30,8 @@ export function ServicesSection() {
             How I Can <span className="text-metallic">Support Your Team</span>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Kombinasi keahlian infrastruktur IT, pengembangan aplikasi web, otomasi
-            AI, dan pengelolaan database untuk kebutuhan korporasi maupun proyek khusus.
+            Beberapa bidang teknis yang biasa saya tangani, mulai dari
+            infrastruktur IT, pembuatan web, otomasi AI, sampai pengelolaan database.
           </p>
         </div>
 

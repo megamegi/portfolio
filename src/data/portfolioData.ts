@@ -47,7 +47,7 @@ export const PROFILE = {
   shortName: 'MB',
   headline: 'Software Engineer, IT Infrastructure & AI Systems',
   subheadline:
-    'Fresh Graduate S1 Informatika Telkom University (2026) yang merancang sistem web modern, infrastruktur server Linux 24/7, dan solusi AI/Computer Vision yang siap produksi.',
+    'Lulusan S1 Informatika Telkom University (2026) yang fokus di pengembangan web, pengelolaan server Linux 24/7, database, dan proyek AI/Computer Vision.',
   email: 'megabunawi0305@gmail.com',
   whatsapp: '+62 897-4848-975',
   whatsappUrl: 'https://wa.me/628974848975',

@@ -55,21 +55,23 @@ export function AboutSection() {
             </div>
 
             <p className="mt-6 text-base leading-relaxed text-zinc-400">
-              Saya <strong className="font-medium text-zinc-100">{PROFILE.name}</strong>,
-              Fresh Graduate S1 Informatika dari{' '}
+              Halo, saya{' '}
+              <strong className="font-medium text-zinc-100">{PROFILE.name}</strong>,
+              lulusan S1 Informatika dari{' '}
               <strong className="font-medium text-zinc-100">
                 {PROFILE.education.institution}
               </strong>
-              . Fokus saya berada di persimpangan antara keandalan sistem IT,
-              rekayasa perangkat lunak full-stack, dan kecerdasan buatan terapan.
+              . Sehari-hari saya banyak mengerjakan pengembangan web, urusan server
+              dan infrastruktur IT, serta proyek berbasis AI dan data.
             </p>
 
             <p className="mt-4 text-base leading-relaxed text-zinc-400">
-              Mulai dari mengoperasikan server Linux self-hosted 24/7 untuk
-              otomasi operasional, mengelola database relasional nasional di
-              Kementerian ESDM (PSDMBP Bandung), hingga memublikasikan riset
-              Computer Vision YOLOv8 di IEEE &amp; Scopus—saya membangun solusi
-              teknologi yang terukur, rapi, dan siap pakai.
+              Beberapa hal yang sudah saya kerjakan mulai dari menjalankan server
+              Linux 24/7 untuk otomasi operasional, magang mengelola database
+              batubara di Kementerian ESDM (PSDMBP Bandung), sampai menerbitkan
+              riset Computer Vision (YOLOv8) di IEEE &amp; Scopus. Buat saya,
+              sistem yang bagus itu simpel: jalan stabil dan benar-benar membantu
+              pekerjaan.
             </p>
 
             {/* Education Card */}

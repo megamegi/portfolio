@@ -56,9 +56,9 @@ export function ContactSection() {
                 <span className="text-metallic">Project.</span>
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-                Terbuka untuk peluang karier Full-Time di bidang IT Infrastructure,
-                Software Engineering, Data/AI, maupun kolaborasi proyek teknologi.
-                Siap ditempatkan di seluruh wilayah Indonesia.
+                Saat ini saya terbuka untuk posisi full-time di bidang IT, Software
+                Engineering, maupun Data/AI, serta kolaborasi proyek lepas. Siap
+                ditempatkan di seluruh wilayah Indonesia.
               </p>
 
               {/* Copy Email & Direct Actions */}
