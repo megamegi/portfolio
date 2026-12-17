@@ -23,6 +23,7 @@ export function AboutView({ onNavigate }: AboutViewProps) {
   const services = getServices(lang);
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const [activeBioIdx, setActiveBioIdx] = useState<number | null>(null);
   const [portraitTilt, setPortraitTilt] = useState({ x: 0, y: 0 });
 
   const eyebrow = useScrambleText(
@@ -108,16 +109,26 @@ export function AboutView({ onNavigate }: AboutViewProps) {
 
           {/* Right 8 Cols: Bio + Interactive Accordion Services + Certifications + Kinetic Tech Strip */}
           <div className="modal-reveal-2 min-w-0 space-y-8 lg:col-span-8">
-            {/* Bio */}
-            <div className="border-b border-[var(--rule)] pb-7">
-              <p className="max-w-[65ch] text-base leading-relaxed text-[var(--ink)] sm:text-lg">
+            {/* Bio: uniform resting color, illuminates cleanly on hover or tap */}
+            <div className="space-y-4 border-b border-[var(--rule)] pb-7">
+              <p
+                onClick={() => setActiveBioIdx((p) => (p === 0 ? null : 0))}
+                className={`max-w-[65ch] cursor-pointer text-base leading-relaxed transition-colors duration-300 hover:text-[var(--ink)] sm:text-lg ${
+                  activeBioIdx === 0 ? 'text-[var(--ink)]' : 'text-[var(--mute)]'
+                }`}
+              >
                 {about.bio1Prefix}{' '}
-                <strong className="font-semibold">{PROFILE.name}</strong>
+                <strong className="font-semibold text-current">{PROFILE.name}</strong>
                 {about.bio1Mid}{' '}
-                <strong className="font-semibold">Telkom University</strong>
+                <strong className="font-semibold text-current">Telkom University</strong>
                 {about.bio1Suffix}
               </p>
-              <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-[var(--mute)] sm:text-base">
+              <p
+                onClick={() => setActiveBioIdx((p) => (p === 1 ? null : 1))}
+                className={`max-w-[65ch] cursor-pointer text-base leading-relaxed transition-colors duration-300 hover:text-[var(--ink)] sm:text-lg ${
+                  activeBioIdx === 1 ? 'text-[var(--ink)]' : 'text-[var(--mute)]'
+                }`}
+              >
                 {about.bio2}
               </p>
             </div>
@@ -145,14 +156,22 @@ export function AboutView({ onNavigate }: AboutViewProps) {
                           isOpen ? 'bg-[var(--accent)] opacity-100' : 'bg-transparent opacity-0'
                         }`}
                       />
-                      <div className="grid gap-2 pr-3 sm:grid-cols-12 sm:items-baseline">
-                        <span className="hud-lab text-[var(--accent)] sm:col-span-1">
+                      <div className="grid gap-y-2 gap-x-6 pr-3 sm:grid-cols-12 sm:items-start">
+                        <span className="hud-lab pt-1 text-[var(--accent)] sm:col-span-1">
                           /{svc.number}
                         </span>
-                        <h3 className="font-display text-base font-medium text-[var(--ink)] sm:col-span-4">
-                          <RollText text={svc.title} />
+                        <h3
+                          className={`font-display text-base font-medium leading-snug transition-all duration-200 group-hover:translate-x-1 sm:col-span-4 ${
+                            isOpen ? 'text-[var(--ink)]' : 'text-[var(--mute)] group-hover:text-[var(--ink)]'
+                          }`}
+                        >
+                          {svc.title}
                         </h3>
-                        <p className="text-xs leading-relaxed text-[var(--mute)] sm:col-span-7 sm:text-sm">
+                        <p
+                          className={`text-xs leading-relaxed transition-colors duration-200 sm:col-span-7 sm:text-sm ${
+                            isOpen ? 'text-[var(--ink)]' : 'text-[var(--mute)] group-hover:text-[var(--ink)]'
+                          }`}
+                        >
                           {svc.description}
                         </p>
                       </div>

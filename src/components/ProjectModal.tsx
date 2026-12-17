@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowRight, CheckCircle2, ExternalLink, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getUiText, type ProjectItem } from '../data/portfolioData';
+import { RollText } from './RollText';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -15,12 +16,23 @@ export function ProjectModal({ project, onClose, onNext }: ProjectModalProps) {
   const isEn = lang === 'en';
   const ui = getUiText(lang).projects.modal;
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [activeParaIdx, setActiveParaIdx] = useState<number | null>(null);
+  const [mediaTilt, setMediaTilt] = useState({ x: 0, y: 0 });
   const [closing, setClosing] = useState(false);
 
   useEffect(() => {
     setActiveImageIdx(0);
+    setActiveParaIdx(null);
+    setMediaTilt({ x: 0, y: 0 });
     setClosing(false);
   }, [project?.id]);
+
+  const handleMediaMove = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setMediaTilt({ x: -ny * 7, y: nx * 9 });
+  };
 
   const triggerClose = useCallback(() => {
     if (closing) return;
@@ -91,29 +103,37 @@ export function ProjectModal({ project, onClose, onNext }: ProjectModalProps) {
             type="button"
             onClick={triggerClose}
             aria-label="Close modal"
-            className="hud-lab inline-flex items-center gap-1.5 border border-[var(--rule)] px-3 py-1.5 text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            className="hud-lab group inline-flex items-center gap-1.5 border border-[var(--rule)] px-3 py-1.5 text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
-            <span>CLOSE</span>
-            <X className="h-3.5 w-3.5" />
+            <RollText text="CLOSE" />
+            <X className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-90" />
           </button>
         </div>
 
         {/* Eugene-style 2-Column Split: Left Media Gallery + Right Editorial Info */}
         <div key={project.id} className="mt-6 grid gap-7 lg:grid-cols-12">
-          {/* Left 7 Cols: Visual Gallery */}
-          <div className="modal-reveal-1 lg:col-span-7">
+          {/* Left 7 Cols: Interactive 3D Tilt Visual Gallery */}
+          <div className="modal-reveal-1 lg:col-span-7" style={{ perspective: '1000px' }}>
             {project.gallery && project.gallery.length > 0 ? (
               <div>
-                <div className="border border-[var(--rule)] bg-[var(--paper-elev)]">
-                  <div className="flex max-h-[420px] w-full items-center justify-center p-2">
+                <div
+                  onMouseMove={handleMediaMove}
+                  onMouseLeave={() => setMediaTilt({ x: 0, y: 0 })}
+                  style={{
+                    transform: `rotateX(${mediaTilt.x}deg) rotateY(${mediaTilt.y}deg)`,
+                    transition: 'transform 0.22s ease-out',
+                  }}
+                  className="group border border-[var(--rule)] bg-[var(--paper-elev)] transition-colors hover:border-[var(--accent)]"
+                >
+                  <div className="flex max-h-[420px] w-full items-center justify-center overflow-hidden p-2">
                     <img
                       src={project.gallery[activeImageIdx]?.src ?? project.gallery[0].src}
                       alt={project.gallery[activeImageIdx]?.caption ?? project.title}
-                      className="max-h-[400px] w-auto max-w-full object-contain"
+                      className="max-h-[400px] w-auto max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </div>
                   <div className="border-t border-[var(--rule)] px-3.5 py-2">
-                    <p className="hud-lab text-[var(--mute)]">
+                    <p className="hud-lab text-[var(--mute)] transition-colors group-hover:text-[var(--ink)]">
                       {project.gallery[activeImageIdx]?.caption ?? project.gallery[0].caption}
                     </p>
                   </div>
@@ -165,27 +185,37 @@ export function ProjectModal({ project, onClose, onNext }: ProjectModalProps) {
             )}
           </div>
 
-          {/* Right 5 Cols: Editorial Copy + 3-Row Spec Table + Results */}
+          {/* Right 5 Cols: Uniform hover-illuminated copy + interactive spec table */}
           <div className="modal-reveal-2 flex flex-col justify-between gap-5 lg:col-span-5">
             <div className="space-y-4">
-              <p className="text-sm leading-relaxed text-[var(--ink)]">
+              <p
+                onClick={() => setActiveParaIdx((p) => (p === 0 ? null : 0))}
+                className={`cursor-pointer text-sm leading-relaxed transition-colors duration-300 hover:text-[var(--ink)] ${
+                  activeParaIdx === 0 ? 'text-[var(--ink)]' : 'text-[var(--mute)]'
+                }`}
+              >
                 {project.challenge}
               </p>
-              <p className="text-sm leading-relaxed text-[var(--mute)]">
+              <p
+                onClick={() => setActiveParaIdx((p) => (p === 1 ? null : 1))}
+                className={`cursor-pointer text-sm leading-relaxed transition-colors duration-300 hover:text-[var(--ink)] ${
+                  activeParaIdx === 1 ? 'text-[var(--ink)]' : 'text-[var(--mute)]'
+                }`}
+              >
                 {project.solution}
               </p>
 
-              {/* 3-Row Monospace Spec Table */}
+              {/* 3-Row Interactive Monospace Spec Table */}
               <div className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
-                <div className="flex items-center justify-between py-2">
+                <div className="flex items-center justify-between px-1 py-2 transition-colors hover:bg-[var(--paper-elev)]">
                   <span className="hud-lab text-[var(--mute)]">{ui.year}</span>
                   <span className="hud-lab text-[var(--ink)]">{project.year}</span>
                 </div>
-                <div className="flex items-center justify-between py-2">
+                <div className="flex items-center justify-between px-1 py-2 transition-colors hover:bg-[var(--paper-elev)]">
                   <span className="hud-lab text-[var(--mute)]">{ui.role}</span>
                   <span className="hud-lab text-right text-[var(--ink)]">{project.role}</span>
                 </div>
-                <div className="flex items-center justify-between py-2">
+                <div className="flex items-center justify-between px-1 py-2 transition-colors hover:bg-[var(--paper-elev)]">
                   <span className="hud-lab text-[var(--mute)]">{ui.client}</span>
                   <span className="hud-lab text-right text-[var(--ink)]">{project.client}</span>
                 </div>
@@ -198,7 +228,7 @@ export function ProjectModal({ project, onClose, onNext }: ProjectModalProps) {
                   {project.results.map((res) => (
                     <li
                       key={res}
-                      className="flex items-start gap-2 text-xs leading-relaxed text-[var(--ink)]"
+                      className="flex items-start gap-2 text-xs leading-relaxed text-[var(--mute)] transition-colors duration-200 hover:text-[var(--ink)]"
                     >
                       <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
                       <span>{res}</span>
@@ -212,7 +242,7 @@ export function ProjectModal({ project, onClose, onNext }: ProjectModalProps) {
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="hud-lab border border-[var(--rule)] bg-[var(--paper-elev)] px-2 py-0.5 text-[var(--mute)]"
+                    className="hud-lab border border-[var(--rule)] bg-[var(--paper-elev)] px-2 py-0.5 text-[var(--mute)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--ink)]"
                   >
                     {tech}
                   </span>
@@ -229,10 +259,10 @@ export function ProjectModal({ project, onClose, onNext }: ProjectModalProps) {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hud-lab inline-flex items-center gap-1.5 bg-[var(--accent)] px-3 py-1.5 text-[var(--on-accent)] hover:opacity-90"
+                    className="hud-lab group inline-flex items-center gap-1.5 bg-[var(--accent)] px-3 py-1.5 text-[var(--on-accent)] hover:opacity-90"
                   >
-                    <span>{link.label}</span>
-                    <ExternalLink className="h-3 w-3" />
+                    <RollText text={link.label} />
+                    <ExternalLink className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                 ))}
               </div>
@@ -241,10 +271,10 @@ export function ProjectModal({ project, onClose, onNext }: ProjectModalProps) {
                 <button
                   type="button"
                   onClick={onNext}
-                  className="hud-lab inline-flex items-center gap-1.5 border border-[var(--rule)] px-3 py-1.5 text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+                  className="hud-lab group inline-flex items-center gap-1.5 border border-[var(--rule)] px-3 py-1.5 text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 >
-                  <span>{isEn ? 'NEXT PROJECT' : 'PROYEK BERIKUTNYA'}</span>
-                  <ArrowRight className="h-3 w-3" />
+                  <RollText text={isEn ? 'NEXT PROJECT' : 'PROYEK BERIKUTNYA'} />
+                  <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                 </button>
               )}
             </div>
